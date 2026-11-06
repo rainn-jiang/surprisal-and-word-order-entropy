@@ -10,7 +10,7 @@ LINK = re.compile(r'xtargets="([^"]*);([^"]*)"')
 
 
 def read_lines(path):
-    with open(path, encoding = "utf-8") as f:
+    with open(path, "r", encoding = "utf-8") as f:
         return [line.rstrip("\n") for line in f]
 
 # We are getting the index of each sentence from the xml file
