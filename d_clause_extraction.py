@@ -2,7 +2,6 @@
 
 import csv
 from pathlib import Path
-from turtledemo.chaos import line
 
 LANGUAGES = ["bg", "sl", "cs"]
 ROOT = Path(__file__).resolve().parent
@@ -18,10 +17,10 @@ def read_conllu_for_sentences(path):
     with open(path, "r", encoding = "utf-8", newline = "\n") as f:
         for each_line in f:
             each_line = each_line.rstrip("\n")
-            if each_line.startswith("# doc ="):
-                doc = each_line[len("# doc ="):]
-            elif each_line.startswith("# bg_id ="):
-                bg_id = each_line[len("# bg_id ="):]
+            if each_line.startswith("# doc = "):
+                doc = each_line[len("# doc = "):]
+            elif each_line.startswith("# bg_id = "):
+                bg_id = each_line[len("# bg_id = "):]
             elif each_line.startswith("#"):
                 continue
             elif each_line == "":
