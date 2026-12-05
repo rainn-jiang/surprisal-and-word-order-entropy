@@ -40,9 +40,10 @@ def read_conllu_for_sentences(path):
         yield doc, bg_id, words
 
 counts = {}
-with open(out_path, "w", encoding = "utf-8", newline = "\n") as f:
+with open(out_path, "w", encoding = "utf-8", newline = "") as f:
     out = csv.writer(f)
-    out.writerow(["lang", "doc", "bg_id", "order", "first_n_argument", "first_start", "first_end", "subj", "obj"])
+    out.writerow(["lang", "doc", "bg_id", "order", "first_n_argument", "left_start", "first_start", "first_end",
+                  "a_len", "subj", "obj"])
     for lang in LANGUAGES:
         n_so = 0
         n_os = 0
@@ -62,9 +63,29 @@ with open(out_path, "w", encoding = "utf-8", newline = "\n") as f:
                     first = s if s["id"] < o["id"] else o
                     if first["start"] is None:
                         continue
+                    # We are collecting the subtree of the first argument,
+                    # i.e. the head noun and all the words below it
+                    subtree = {first["id"]}
+                    added = True
+                    while added:
+                        added = False
+                        for w in words:
+                            if w["head"] in subtree and w["id"] not in subtree:
+                                subtree.add(w["id"])
+                                added = True
+                    # We are finding the leftmost word of the noun phrase
+                    # and punctuation is not counted
+                    left = first
+                    for w in words:
+                        if w["id"] in subtree and w["upos"] != "PUNCT" and w["id"] < left["id"]:
+                            left = w
+                    # The leftmost word without position cannot be used for surprisal calculation
+                    if left["start"] is None:
+                        continue
                     order = "SO" if first is s else "OS"
-                    out.writerow([lang, doc, bg_id, order, first["form"], first["start"], first["end"],
-                                  s["form"], o["form"]])
+                    # a_len is the number of words from the leftmost word to the head noun
+                    out.writerow([lang, doc, bg_id, order, first["form"], left["start"], first["start"], first["end"],
+                                  first["id"] - left["id"] + 1, s["form"], o["form"]])
                     if order == "SO":
                         n_so += 1
                     else:
