@@ -67,7 +67,7 @@ corpus = {"bg": read_lines(data_dir / "bg-cs" / "Europarl.bg-cs.bg"),
 
 # Bulgarian and Czech sentences are found in the bg-cs files, Slovenian ones in the bg-sl files
 position = {}
-with open(ROOT / "Output" / "tri_parallel.csv", encoding = "utf-8-sig", newline = "") as f:
+with open(ROOT / "Corpora" / "tri_parallel.csv", encoding = "utf-8-sig", newline = "") as f:
     for row in csv.DictReader(f):
         cs_pos = (int(row["cs_line"]), int(row["cs_doc_start"]))
         sl_pos = (int(row["sl_line"]), int(row["sl_doc_start"]))
@@ -75,7 +75,7 @@ with open(ROOT / "Output" / "tri_parallel.csv", encoding = "utf-8-sig", newline 
 
 n_words = {}
 for lang in LANGUAGES:
-    n_words[lang] = count_words(ROOT / "Output" / f"{lang}_parsing.conllu")
+    n_words[lang] = count_words(ROOT / "Corpora" / f"{lang}_parsing.conllu")
 
 # Clauses from the same sentence share one run of the LM
 clauses = defaultdict(list)

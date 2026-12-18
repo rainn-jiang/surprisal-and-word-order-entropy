@@ -16,7 +16,7 @@ with open(in_path, "r", encoding = "utf-8", newline="\n") as f:
 
 for language in LANGUAGES:
     nlp = stanza.Pipeline(language, processors = "tokenize, pos, lemma, depparse")
-    out_path = ROOT / "Output" / f"{language}_parsing.conllu"
+    out_path = ROOT / "Corpora" / f"{language}_parsing.conllu"
 
     with open(out_path, "w", encoding = "utf-8", newline="\n") as f:
         for row in rows:

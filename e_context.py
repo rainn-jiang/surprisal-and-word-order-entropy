@@ -7,7 +7,7 @@ K = 3
 ROOT = Path(__file__).resolve().parent
 
 clauses = pd.read_csv(ROOT / "Output" / "clause_extraction.csv", encoding="utf-8-sig")
-tri = pd.read_csv(ROOT / "Output" / "tri_parallel.csv", encoding="utf-8-sig",
+tri = pd.read_csv(ROOT / "Corpora" / "tri_parallel.csv", encoding="utf-8-sig",
                   usecols=["doc", "bg_id", "cs_line", "cs_doc_start", "sl_line", "sl_doc_start"])
 
 df = clauses.merge(tri, on=["doc", "bg_id"])

@@ -8,7 +8,7 @@ N = 50000
 SEED = 42
 
 ROOT = Path(__file__).resolve().parent
-in_path = ROOT / "Output" / "tri_parallel.csv"
+in_path = ROOT / "Corpora" / "tri_parallel.csv"
 out_path = ROOT / "Output" / "sample.csv"
 
 with open(in_path, "r", encoding = "utf-8", newline = "\n") as f:

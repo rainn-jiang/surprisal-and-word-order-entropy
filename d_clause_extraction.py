@@ -47,7 +47,7 @@ with open(out_path, "w", encoding = "utf-8", newline = "") as f:
     for lang in LANGUAGES:
         n_so = 0
         n_os = 0
-        for doc, bg_id, words in read_conllu_for_sentences(ROOT / "Output" / f"{lang}_parsing.conllu"):
+        for doc, bg_id, words in read_conllu_for_sentences(ROOT / "Corpora" / f"{lang}_parsing.conllu"):
             subjects = []
             for w in words:
                 if w["deprel"] == "nsubj" and w["upos"] == "NOUN":

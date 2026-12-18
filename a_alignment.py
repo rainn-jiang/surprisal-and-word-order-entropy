@@ -50,7 +50,7 @@ def index_links(xml_path):
 
 ROOT = Path(__file__).resolve().parent
 data_dir = ROOT / "Corpora"
-out_path = ROOT / "Output" / "tri_parallel.csv"
+out_path = ROOT / "Corpora" / "tri_parallel.csv"
 
 bg_cs = read_lines(f"{data_dir}/bg-cs/Europarl.bg-cs.bg")
 cs = read_lines(f"{data_dir}/bg-cs/Europarl.bg-cs.cs")
