@@ -65,7 +65,7 @@ corpus = {"bg": read_lines(data_dir / "bg-cs" / "Europarl.bg-cs.bg"),
           "cs": read_lines(data_dir / "bg-cs" / "Europarl.bg-cs.cs"),
           "sl": read_lines(data_dir / "bg-sl" / "Europarl.bg-sl.sl")}
 
-# Bulgarian and Czech sentences are found in the bg-cs files, Slovenian ones in the bg-sl files
+# Bulgarian and Czech sentences are found in the bg-cs files, Slovene ones in the bg-sl files
 position = {}
 with open(ROOT / "Corpora" / "tri_parallel.csv", encoding = "utf-8-sig", newline = "") as f:
     for row in csv.DictReader(f):

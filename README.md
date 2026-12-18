@@ -31,7 +31,7 @@ Run the scripts in alphabetical order from the project folder. Each script does 
 | `d_clause_extraction.py` | Extracts clauses whose nominal subject (`nsubj`) and nominal object (`obj`), both `NOUN`, share a head; classifies them as SO or OS; records the span of the first argument from the leftmost word of its noun phrase to its head noun | `clause_extraction.csv` |
 | `e_context.py` | Prints how many clauses have at least three preceding sentences in the same document (diagnostic only) | — |
 | `f_surprisal.py` | Excludes clauses with fewer than three preceding sentences; computes with `EuroLLM-1.7B` the surprisal of the first argument with and without the three preceding sentences, and the mean surprisal per word of the sentence | `surprisal.csv` |
-| `g_analysis.py` | Computes per language the SO entropy, mean relative surprisal, Δ<sub>ctx</sub>, Δ<sub>freq</sub>, Δ<sub>0</sub> and the mean information provided by the preceding text for SO and OS clauses | `results.csv` |
+| `g_analysis.py` | Computes per language the SO entropy, mean relative surprisal, Δ<sub>ctx</sub>, Δ<sub>freq</sub>, Δ<sub>0</sub>, and the mean information provided by the preceding text for SO and OS clauses | `results.csv` |
 | `h_bootstrap.py` | Estimates 95% confidence intervals of these quantities by resampling clauses 1,000 times (seed 1) | `bootstrap.csv` |
 
 `f_surprisal.py` downloads the model from Hugging Face on its first run (about 3–4 GB) and uses Apple's `mps` device if available. On a MacBook Air it took several hours.
@@ -52,25 +52,25 @@ For the first nominal argument *A*, from the leftmost word of its noun phrase to
 | | Bulgarian | Slovene | Czech |
 |---|---|---|---|
 | Clauses (SO / OS) | 8,443 / 99 | 7,820 / 561 | 7,007 / 399 |
-| SO entropy (this data) | 0.091 | 0.356 | 0.303 |
+| SO entropy (this data) | 0.091 | 0.354 | 0.303 |
 | SO entropy calculated in Levshina et al. (2023) | 0.25 | 0.52 | 0.75 |
 | Mean relative surprisal | 4.675 | 4.270 | 3.593 |
 | Δ<sub>ctx</sub> | 1.859 | 4.698 | 2.949 |
 | Δ<sub>freq</sub> | 6.414 | 3.801 | 4.134 |
-| Δ<sub>0</sub> | −0.066 | 2.935 | 1.144 |
+| Δ<sub>0</sub> | −0.066 | 2.935 | 1.145 |
 | Mean I(A), SO / OS | 9.532 / 7.607 | 10.203 / 8.440 | 9.173 / 7.368 |
 
 Values are in bits; confidence intervals are in `Output/bootstrap.csv`. Relative surprisal decreases as SO entropy increases, the reverse of the predicted ranking, and we are using SO entropy calculated by Levshina et al. (2023) rather than the data calculated by ourselves. Δ<sub>ctx</sub> is smaller than Δ<sub>freq</sub> in Bulgarian and Czech but not in Slovene. In all three languages, the preceding text provides more information about the first argument of SO clauses than of OS clauses.
 
 ## Requirements
 
-Python 3 with `stanza`, `torch`, `transformers`, `pandas` and `numpy`:
+Python 3 with `stanza`, `torch`, `transformers`, `pandas`, and `numpy`:
 
 ```
 pip install stanza torch transformers pandas numpy
 ```
 
-Stanza downloads its models for Bulgarian, Czech and Slovenian on first use. The results were produced with Stanza 1.15.0.
+Stanza downloads its models for Bulgarian, Czech, and Slovene on first use. The results were produced with Stanza 1.15.0.
 
 ## References
 

@@ -54,7 +54,7 @@ for _ in range(B):
         for name, value in result.items():
             samples[lang][name].append(value)
         s_rel_means[lang] = result["mean_s_rel"]
-    # The observed ranking of mean relative surprisal is Bulgarian > Slovenian > Czech
+    # The observed ranking of mean relative surprisal is Bulgarian > Slovene > Czech
     if s_rel_means["bg"] > s_rel_means["sl"] > s_rel_means["cs"]:
         same_ranking += 1
 
