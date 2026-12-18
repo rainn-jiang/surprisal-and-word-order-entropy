@@ -56,7 +56,7 @@ For the first nominal argument *A*, from the leftmost word of its noun phrase to
 | Mean relative surprisal | 4.675 | 4.270 | 3.593 |
 | Δ<sub>ctx</sub> | 1.859 | 4.698 | 2.949 |
 | Δ<sub>freq</sub> | 6.414 | 3.801 | 4.134 |
-| Δ<sub>0</sub> | −0.066 | 2.935 | 1.145 |
+| Δ<sub>0</sub> | −0.066 | 2.935 | 1.144 |
 | Mean I(A), SO / OS | 9.532 / 7.607 | 10.203 / 8.440 | 9.173 / 7.368 |
 
 Values are in bits; confidence intervals are in `Output/bootstrap.csv`. Relative surprisal decreases as SO entropy increases, the reverse of the predicted ranking. Δ<sub>ctx</sub> is smaller than Δ<sub>freq</sub> in Bulgarian and Czech but not in Slovenian. In all three languages, the preceding text provides more information about the first argument of SO clauses than of OS clauses.
