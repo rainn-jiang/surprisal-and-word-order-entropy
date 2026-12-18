@@ -1,6 +1,6 @@
 # Surprisal and Word Order Entropy
 
-This project tests whether **SO entropy**, a corpus-level measure of how flexible subject–object order is, also describes how uncertain this order is **given the preceding text**. It compares Bulgarian, Slovenian and Czech, which have low, mid and high SO entropy according to Levshina et al. (2023), on a tri-parallel Europarl corpus, and measures uncertainty with the surprisal of a causal language model (`EuroLLM-1.7B`) at the first nominal argument of each clause.
+This project tests whether **SO entropy**, a corpus-level measure of how flexible subject–object order is, also describes how uncertain this order is **given the preceding text**. It compares Bulgarian, Slovene, and Czech, which have low, mid, and high SO entropy according to Levshina et al. (2023), on a tri-parallel Europarl corpus, and measures uncertainty with the surprisal of a causal language model (`EuroLLM-1.7B`) at the first nominal argument of each clause.
 
 - **RQ1**: Does the relative surprisal of the first nominal argument increase with the SO entropy of the language?
 - **RQ2**: In each language, how much more surprising is the first nominal argument in OS clauses than in SO clauses, and is this difference smaller given the preceding text than when only the frequencies of the two orders are known?
@@ -49,17 +49,18 @@ For the first nominal argument *A*, from the leftmost word of its noun phrase to
 
 ## Results
 
-| | Bulgarian | Slovenian | Czech |
+| | Bulgarian | Slovene | Czech |
 |---|---|---|---|
 | Clauses (SO / OS) | 8,443 / 99 | 7,820 / 561 | 7,007 / 399 |
-| SO entropy (this data) | 0.091 | 0.354 | 0.303 |
+| SO entropy (this data) | 0.091 | 0.356 | 0.303 |
+| SO entropy calculated in Levshina et al. (2023) | 0.25 | 0.52 | 0.75 |
 | Mean relative surprisal | 4.675 | 4.270 | 3.593 |
 | Δ<sub>ctx</sub> | 1.859 | 4.698 | 2.949 |
 | Δ<sub>freq</sub> | 6.414 | 3.801 | 4.134 |
 | Δ<sub>0</sub> | −0.066 | 2.935 | 1.144 |
 | Mean I(A), SO / OS | 9.532 / 7.607 | 10.203 / 8.440 | 9.173 / 7.368 |
 
-Values are in bits; confidence intervals are in `Output/bootstrap.csv`. Relative surprisal decreases as SO entropy increases, the reverse of the predicted ranking. Δ<sub>ctx</sub> is smaller than Δ<sub>freq</sub> in Bulgarian and Czech but not in Slovenian. In all three languages, the preceding text provides more information about the first argument of SO clauses than of OS clauses.
+Values are in bits; confidence intervals are in `Output/bootstrap.csv`. Relative surprisal decreases as SO entropy increases, the reverse of the predicted ranking, and we are using SO entropy calculated by Levshina et al. (2023) rather than the data calculated by ourselves. Δ<sub>ctx</sub> is smaller than Δ<sub>freq</sub> in Bulgarian and Czech but not in Slovene. In all three languages, the preceding text provides more information about the first argument of SO clauses than of OS clauses.
 
 ## Requirements
 
